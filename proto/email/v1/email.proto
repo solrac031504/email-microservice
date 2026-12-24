@@ -16,17 +16,17 @@ message EmailAddress {
 message SendEmailRequest {
   // Identifies one intended email. Reuse it on retries.
   string idempotency_key = 1;
- 
+
   EmailAddress from = 2;
   repeated EmailAddress to = 3;
   repeated EmailAddress cc = 4;
   repeated EmailAddress bcc = 5;
   repeated EmailAddress reply_to = 6;
- 
+
   string subject = 7;
   string body = 8;
   bool is_body_html = 9;
- 
+
   // Public UUID of the batch, if any.
   optional string batch_id = 10;
 }
@@ -42,8 +42,8 @@ message SendEmailResponse {
 service EmailService {
   rpc SendEmail(SendEmailRequest) returns (SendEmailResponse) {
     option (google.api.http) = {
-        post: "/v1/emails"
-        body: "*"
-    }
-  };
+      post: "/v1/emails"
+      body: "*"
+    };
+  }
 }

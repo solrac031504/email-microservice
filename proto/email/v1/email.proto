@@ -2,9 +2,48 @@ syntax = "proto3";
 
 package email.v1;
 
+import "google/api/annotations.proto";
+import "google/protobuf/timestamp.proto";
+
 option go_package = "github.com/solrac031504/email-microservice/gen/email/v1;emailv1";
 
-message Email {
-    string name = 1;
-    string address = 2;
+// A single address
+message EmailAddress {
+  string name = 1;
+  string address = 2;
+}
+
+message SendEmailRequest {
+  // Identifies one intended email. Reuse it on retries.
+  string idempotency_key = 1;
+ 
+  EmailAddress from = 2;
+  repeated EmailAddress to = 3;
+  repeated EmailAddress cc = 4;
+  repeated EmailAddress bcc = 5;
+  repeated EmailAddress reply_to = 6;
+ 
+  string subject = 7;
+  string body = 8;
+  bool is_body_html = 9;
+ 
+  // Public UUID of the batch, if any.
+  optional string batch_id = 10;
+}
+
+message SendEmailResponse {
+  // The UUID of the accepted email
+  string id = 1;
+
+  // When the email was saved
+  google.protobuf.Timestamp created_dt = 2;
+}
+
+service EmailService {
+  rpc SendEmail(SendEmailRequest) returns (SendEmailResponse) {
+    option (google.api.http) = {
+        post: "/v1/emails"
+        body: "*"
+    }
+  };
 }

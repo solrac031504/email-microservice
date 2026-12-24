@@ -1,0 +1,16 @@
+# Normalize line endings to LF across all platforms
+* text=auto eol=lf
+
+# Use Go's built-in diff driver for better function context in diffs
+*.go diff=golang
+
+# Force CRLF for Windows batch scripts if present
+*.bat text eol=crlf
+
+# Mark common binary assets so Git doesn't corrupt or diff them
+*.exe binary
+*.dll binary
+*.so binary
+*.dylib binary
+*.png binary
+*.jpg binary

@@ -1,0 +1,15 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Update buf dependencies",
+            "type": "shell",
+            "command": "buf",
+            "args": [
+                "dep",
+                "update"
+            ],
+            "problemMatcher": []
+        }
+    ]
+}

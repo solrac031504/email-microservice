@@ -32,3 +32,8 @@ go.work.sum
 # Editor/IDE
 # .idea/
 # .vscode/
+
+# gRPC generated code
+*.pb.go
+*.pb.gw.go
+*_grpc.pb.go

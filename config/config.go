@@ -12,47 +12,47 @@ import (
 
 // Database holds the configuration for connecting to the application database.
 type Database struct {
-	Host     string
-	Port     int
-	Name     string
-	User     string
-	Password string
-	SslMode  string
+	Host     string `mapstructure:"host"`
+	Port     int    `mapstructure:"port"`
+	Name     string `mapstructure:"name"`
+	User     string `mapstructure:"user"`
+	Password string `mapstructure:"password"`
+	SslMode  string `mapstructure:"ssl_mode"`
 }
 
 // Rabbit holds the configuration for the RabbitMQ message broker.
 type Rabbit struct {
-	Host        string
-	Port        int
-	User        string
-	Password    string
-	QueueName   string
-	ConsumePool string
+	Host        string `mapstructure:"host"`
+	Port        int    `mapstructure:"port"`
+	User        string `mapstructure:"user"`
+	Password    string `mapstructure:"password"`
+	QueueName   string `mapstructure:"queue_name"`
+	ConsumePool int    `mapstructure:"consume_pool"`
 }
 
 // Mailgun holds the configuration for sending emails via the Mailgun API.
 type Mailgun struct {
-	ApiKey string
-	Domain string
+	ApiKey string `mapstructure:"api_key"`
+	Domain string `mapstructure:"domain"`
 }
 
 // Grpc holds the configuration for gRPC.
 type Grpc struct {
-	Port int
+	Port int `mapstructure:"port"`
 }
 
 // Gateway holds the configuration for gRPC gateway.
 type Gateway struct {
-	Port int
+	Port int `mapstructure:"port"`
 }
 
 // Config bundles all of the individual configurable tools and applications.
 type Config struct {
-	Database Database
-	Rabbit   Rabbit
-	Mailgun  Mailgun
-	Grpc     Grpc
-	Gateway  Gateway
+	Database Database `mapstructure:"domain"`
+	Rabbit   Rabbit   `mapstructure:"rabbit"`
+	Mailgun  Mailgun  `mapstructure:"mailgun"`
+	Grpc     Grpc     `mapstructure:"grpc"`
+	Gateway  Gateway  `mapstructure:"gateway"`
 }
 
 // config is the loaded application configuration referenced in the application.

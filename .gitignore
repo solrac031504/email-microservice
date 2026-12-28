@@ -37,3 +37,6 @@ go.work.sum
 *.pb.go
 *.pb.gw.go
 *_grpc.pb.go
+
+# Ignore configuration file
+config.toml

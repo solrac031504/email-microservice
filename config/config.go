@@ -2,7 +2,9 @@
 package config
 
 import (
+	"bytes"
 	"log/slog"
+	"os"
 	"sync"
 
 	"github.com/spf13/viper"
@@ -56,22 +58,33 @@ type Config struct {
 // config is the loaded application configuration referenced in the application.
 var config *Config
 
+// handleError logs an error to stderr with slog and exits with a fail code.
+func handleError(message string, err string) {
+	slog.Error(message, "err", err)
+	os.Exit(1)
+}
+
 // LoadConfigFromEnv loads the application configuration from a configuration file.
 func LoadConfigFromEnv() *Config {
-	viper.SetConfigFile(".env")
-	viper.AutomaticEnv()
-	viper.AddConfigPath("..")
+	viper := viper.New()
+	configEnv := os.Getenv("CONFIG")
 
-	// Run only once
 	var once sync.Once
 
-	if err := viper.ReadInConfig(); err != nil {
-		slog.Error("Failed to load config", "err", err.Error())
+	if configEnv == "" {
+		handleError("Provide config env variable", "CONFIG env variable was not provided")
+	}
+
+	viper.AutomaticEnv()
+	viper.SetConfigType("toml")
+
+	if err := viper.ReadConfig(bytes.NewReader([]byte(configEnv))); err != nil {
+		handleError("Error reading config", err.Error())
 	}
 
 	once.Do(func() {
 		if err := viper.Unmarshal(&config); err != nil {
-			slog.Error("Failed to unmarshal config", "err", err.Error())
+			handleError("Cannot unmarshal CONFIG variable toml", err.Error())
 		}
 	})
 

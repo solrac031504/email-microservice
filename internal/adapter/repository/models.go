@@ -22,6 +22,73 @@ func (ApiKey) TableName() string {
 	return "api_key"
 }
 
+// Application represents an application that uses the microservice.
+type Application struct {
+	ID        int64     `gorm:"primaryKey"`
+	UUID      uuid.UUID `gorm:"type:uuid;default:uuidv7()"`
+	CreatedDt time.Time `gorm:"default:CURRENT_TIMESTAMP"`
+	UpdatedDt time.Time `gorm:"default:CURRENT_TIMESTAMP"`
+	Name      string    `gorm:"size:255;not null"`
+	IsActive  bool      `gorm:"not null"`
+	ApiKeyID  int64     `gorm:"not null"`
+}
+
+// TableName maps the Application struct to the database table.
+func (Application) TableName() string {
+	return "application"
+}
+
+// Attachment represents an email attachment.
+type Attachment struct {
+	ID            int64     `gorm:"primaryKey"`
+	UUID          uuid.UUID `gorm:"type:uuid;default:uuidv7()"`
+	CreatedDt     time.Time `gorm:"default:CURRENT_TIMESTAMP"`
+	UpdatedDt     time.Time `gorm:"default:CURRENT_TIMESTAMP"`
+	Name          string    `gorm:"size:500;not null"`
+	Type          string    `gorm:"size:500;not null"`
+	Data          []byte    `gorm:"type:bytea;not null"`
+	EmailID       int64     `gorm:"not null"`
+	ApplicationID int64     `gorm:"not null"`
+}
+
+// TableName maps the Attachment struct to the database table.
+func (Attachment) TableName() string {
+	return "attachment"
+}
+
+// Batch represents a batch of related emails either processed or queued at the same time in the calling system.
+type Batch struct {
+	ID            int64     `gorm:"primaryKey"`
+	UUID          uuid.UUID `gorm:"type:uuid;default:uuidv7()"`
+	CreatedDt     time.Time `gorm:"default:CURRENT_TIMESTAMP"`
+	UpdatedDt     time.Time `gorm:"default:CURRENT_TIMESTAMP"`
+	ApplicationID int64     `gorm:"not null"`
+	Name          *string
+}
+
+// TableName maps the Batch struct to the database table.
+func (Batch) TableName() string {
+	return "batch"
+}
+
+// Campaign represents a single campaign or source associated with an email.
+// Helps trace related emails over time.
+type Campaign struct {
+	ID            int64     `gorm:"primaryKey"`
+	UUID          uuid.UUID `gorm:"type:uuid;default:uuidv7()"`
+	CreatedDt     time.Time `gorm:"default:CURRENT_TIMESTAMP"`
+	UpdatedDt     time.Time `gorm:"default:CURRENT_TIMESTAMP"`
+	Name          string    `gorm:"size:255;not null"`
+	SourceID      string    `gorm:"size:255;not null"`
+	Description   string    `gorm:"size:255;not null"`
+	ApplicationID int64     `gorm:"not null"`
+}
+
+// TableName maps the Campaign struct to the database table.
+func (Campaign) TableName() string {
+	return "campaign"
+}
+
 // Email represents a single email submitted to the system.
 type Email struct {
 	ID                int64           `gorm:"primaryKey"`

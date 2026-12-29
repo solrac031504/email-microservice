@@ -8,6 +8,20 @@ import (
 	"gorm.io/datatypes"
 )
 
+// ApiKey represents an API key issued to an application.
+type ApiKey struct {
+	ID        int64     `gorm:"primaryKey"`
+	UUID      uuid.UUID `gorm:"type:uuid;default:uuidv7()"`
+	CreatedDt time.Time `gorm:"default:CURRENT_TIMESTAMP"`
+	RevokedDt *time.Time
+	KeyHash   []byte `gorm:"type:bytea;not null"`
+}
+
+// TableName maps the ApiKey struct to the database table.
+func (ApiKey) TableName() string {
+	return "api_key"
+}
+
 // Email represents a single email submitted to the system.
 type Email struct {
 	ID                int64           `gorm:"primaryKey"`
@@ -36,7 +50,7 @@ type Email struct {
 	StatusSortKey     int16     `gorm:"->"`
 }
 
-// TableName maps the Email record to the database table.
+// TableName maps the Email struct to the database table.
 func (Email) TableName() string {
 	return "email"
 }
